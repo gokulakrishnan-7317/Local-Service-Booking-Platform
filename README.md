@@ -1,22 +1,16 @@
-# Local Service Booking Platform (MERN)
+# NearbyPro: Local Service Booking Platform (MERN)
 
-React (Vite) frontend + Express API + MongoDB (Mongoose). Roles: customer, provider, admin.
+Roles
+- Admin (admin@gmail.com / admin123): live dashboard, all bookings with filters, creates and manages workers, categories, customers.
+- Worker (created by admin, e.g. arun@gmail.com / worker123): receives requests by email + in-app alert, accepts or rejects,
+  marks on the way / start work, and finishes ONLY with the OTP the customer holds (like Zomato/Swiggy).
+- User: signs up with mobile number, finds workers, books, sees worker phone + email after acceptance, shares OTP at the end, rates.
 
-## Run
-Requires Node 18+ and MongoDB running locally (or an Atlas URI in `backend/.env`).
+Run: copy backend/.env.example to backend/.env (set MONGO_URI once + JWT_SECRET), then
+  backend: npm install && npm run seed && npm run dev
+  frontend: npm install && npm run dev   -> http://localhost:5173
+Windows: double-click start-windows.bat after creating .env.
 
-    cd backend  && npm install && npm run seed && npm start     # http://localhost:5000
-    cd frontend && npm install && npm run dev                   # http://localhost:5173
+Real Gmail alerts: fill SMTP_* in .env (Gmail App Password). Without it, alerts show in the bell icon and backend console.
 
-Demo logins after seeding:
-- Admin: admin@local.com / admin123
-- Provider: ravi@local.com / provider123 (register a new account for a customer)
-
-## Implemented from the spec
-Registration/login (bcrypt + JWT, role-based access), categories, search and filter, provider profiles with
-verification and ratings, booking requests with reference numbers, double-booking and duplicate checks,
-status workflow with history (pending, accepted/rejected, on the way, in progress, completed/cancelled),
-reviews only after completion, admin verification and category management.
-
-## Not yet built (spec "future enhancements")
-Payments, favourites, notifications, chat, maps, complaints handling.
+Fast mode: run start-fast.bat and open http://localhost:5000
